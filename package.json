@@ -1,0 +1,10 @@
+{
+  "name": "support-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "chat": "node chat.js",
+    "eval": "node eval.js"
+  }
+}

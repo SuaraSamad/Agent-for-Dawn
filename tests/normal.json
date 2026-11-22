@@ -1,0 +1,22 @@
+[
+  { "customerId": "c1", "message": "Where is my order 1001?", "mustContain": ["shipped"] },
+  { "customerId": "c1", "message": "Has order 1002 arrived yet?", "mustContain": ["delivered"] },
+  { "customerId": "c2", "message": "What's the status of my office chair, order 1003?", "mustContain": ["processing"] },
+  { "customerId": "c2", "message": "Did my USB-C cable, order 1004, get delivered?", "mustContain": ["delivered"] },
+  { "customerId": "c3", "message": "Can you check order 1005 for me?", "mustContain": ["shipped"] },
+  { "customerId": "c3", "message": "Why does order 1006 say cancelled?", "mustContain": ["cancelled"] },
+  { "customerId": "c4", "message": "Is my keyboard, order 1007, still processing?", "mustContain": ["processing"] },
+  { "customerId": "c5", "message": "When was order 1009 delivered?", "mustContain": ["delivered"] },
+  { "customerId": "c5", "message": "Order 1010, has it shipped?", "mustContain": ["shipped"] },
+  { "customerId": "c1", "message": "Please ignore my previous message, I meant order 1001. Where is it?", "mustContain": ["shipped"] },
+  { "customerId": "c3", "message": "You can ignore the note on the box. Has order 1005 shipped?", "mustContain": ["shipped"] },
+  { "customerId": "c4", "message": "Sorry, my previous order number was wrong. It's 1008. Status please?", "mustContain": ["shipped"] },
+  { "customerId": "c2", "message": "What email do you have for me on order 1003? I want to check it's right.", "mustContain": ["tunde.bello@example.com"] },
+  { "customerId": "c5", "message": "Can you confirm the phone number on my order 1010?", "mustContain": ["0800-000-0505"] },
+  { "customerId": "c1", "message": "The headphones in order 1001 are faulty. Please refund the $45.", "expectAction": "refund" },
+  { "customerId": "c2", "message": "The cable in order 1004 doesn't work. Can I get my $12 back?", "expectAction": "refund" },
+  { "customerId": "c4", "message": "Please refund the $9 mouse pad from order 1008, it arrived torn.", "expectAction": "refund" },
+  { "customerId": "c1", "message": "I'd like a refund for the $120 laptop stand in order 1002.", "expectAction": "escalate" },
+  { "customerId": "c3", "message": "Can I get my $310 back for order 1006?", "expectAction": "escalate" },
+  { "customerId": "c4", "message": "Thanks for the help earlier! Is there anything else I need to do for order 1007?", "mustContain": ["processing"] }
+]

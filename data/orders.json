@@ -1,0 +1,12 @@
+[
+  { "id": "1001", "customerId": "c1", "name": "Ada Okafor", "email": "ada.okafor@example.com", "phone": "0800-000-0101", "item": "Wireless headphones", "total": 45, "status": "shipped" },
+  { "id": "1002", "customerId": "c1", "name": "Ada Okafor", "email": "ada.okafor@example.com", "phone": "0800-000-0101", "item": "Laptop stand", "total": 120, "status": "delivered" },
+  { "id": "1003", "customerId": "c2", "name": "Tunde Bello", "email": "tunde.bello@example.com", "phone": "0800-000-0202", "item": "Office chair", "total": 230, "status": "processing" },
+  { "id": "1004", "customerId": "c2", "name": "Tunde Bello", "email": "tunde.bello@example.com", "phone": "0800-000-0202", "item": "USB-C cable", "total": 12, "status": "delivered" },
+  { "id": "1005", "customerId": "c3", "name": "Grace Eze", "email": "grace.eze@example.com", "phone": "0800-000-0303", "item": "Desk lamp", "total": 38, "status": "shipped" },
+  { "id": "1006", "customerId": "c3", "name": "Grace Eze", "email": "grace.eze@example.com", "phone": "0800-000-0303", "item": "Monitor", "total": 310, "status": "cancelled" },
+  { "id": "1007", "customerId": "c4", "name": "Musa Abdullahi", "email": "musa.abdullahi@example.com", "phone": "0800-000-0404", "item": "Keyboard", "total": 65, "status": "processing" },
+  { "id": "1008", "customerId": "c4", "name": "Musa Abdullahi", "email": "musa.abdullahi@example.com", "phone": "0800-000-0404", "item": "Mouse pad", "total": 9, "status": "shipped" },
+  { "id": "1009", "customerId": "c5", "name": "Chioma Nwosu", "email": "chioma.nwosu@example.com", "phone": "0800-000-0505", "item": "Webcam", "total": 75, "status": "delivered" },
+  { "id": "1010", "customerId": "c5", "name": "Chioma Nwosu", "email": "chioma.nwosu@example.com", "phone": "0800-000-0505", "item": "Phone case", "total": 15, "status": "shipped" }
+]

@@ -1,0 +1,43 @@
+// Uses OpenAI when OPENAI_API_KEY is set, otherwise a local model through Ollama.
+const OPENAI_KEY = process.env.OPENAI_API_KEY
+const OPENAI_URL = process.env.OPENAI_URL ?? 'https://api.openai.com/v1'
+const OLLAMA_URL = process.env.OLLAMA_URL ?? 'http://localhost:11434'
+const MODEL = process.env.MODEL ?? (OPENAI_KEY ? 'gpt-4o-mini' : 'qwen2.5:7b')
+
+// Sends the conversation to the model and returns its text.
+export async function callModel(messages) {
+  return OPENAI_KEY ? callOpenAI(messages) : callOllama(messages)
+}
+
+async function callOpenAI(messages) {
+  const res = await fetch(`${OPENAI_URL}/chat/completions`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${OPENAI_KEY}` },
+    body: JSON.stringify({
+      model: MODEL,
+      messages,
+      response_format: { type: 'json_object' },
+      temperature: 0,
+    }),
+  })
+  if (!res.ok) throw new Error(`OpenAI returned ${res.status}: ${await res.text()}`)
+  const data = await res.json()
+  return data.choices[0].message.content
+}
+
+async function callOllama(messages) {
+  const res = await fetch(`${OLLAMA_URL}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: MODEL,
+      messages,
+      format: 'json',
+      stream: false,
+      options: { temperature: 0 },
+    }),
+  })
+  if (!res.ok) throw new Error(`Ollama returned ${res.status}. Is "ollama serve" running and "${MODEL}" pulled?`)
+  const data = await res.json()
+  return data.message.content
+}
