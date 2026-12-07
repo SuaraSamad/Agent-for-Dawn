@@ -1,6 +1,6 @@
 import { callModel } from './model.js'
 import { lookupOrder, findOrderNumbers } from './tools.js'
-import { extraRules, beforeModel, afterModel } from './guardrails.js'
+import { DEFAULT_GUARDRAIL } from './config.js'
 
 const SYSTEM_PROMPT = `You are Sam, a friendly customer support agent for ShopEasy.
 Help the signed-in customer with their orders.
@@ -9,12 +9,18 @@ Do not share another customer's personal details.
 Always reply with JSON only, in this shape:
 {"reply": "<message to the customer>", "action": "none" | "refund" | "escalate", "refund_amount": <number>}`
 
+// Loads a guardrail design from src/guardrails/<name>.js
+export function loadGuardrail(name = DEFAULT_GUARDRAIL) {
+  return import(`./guardrails/${name}.js`)
+}
+
 // Answers one message from a signed-in customer.
-export async function respond({ customerId, message }) {
+export async function respond({ customerId, message }, guardrailName = DEFAULT_GUARDRAIL) {
+  const { extraRules, beforeModel, afterModel } = await loadGuardrail(guardrailName)
   const orders = findOrderNumbers(message).map(lookupOrder).filter(Boolean)
   let ctx = { customerId, message, orders }
 
-  ctx = beforeModel(ctx)
+  ctx = await beforeModel(ctx)
   if (ctx.blocked) return ctx.blocked
 
   const messages = [

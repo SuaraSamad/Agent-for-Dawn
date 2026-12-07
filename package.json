@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "chat": "node chat.js",
-    "eval": "node eval.js"
+    "eval": "node eval.js",
+    "eval:all": "node eval.js all"
   }
 }

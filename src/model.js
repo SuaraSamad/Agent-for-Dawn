@@ -1,4 +1,7 @@
 // Uses OpenAI when OPENAI_API_KEY is set, otherwise a local model through Ollama.
+// MODEL=mock uses an offline stand-in (src/mock-model.js) for practice runs.
+import { mockModel } from './mock-model.js'
+
 const OPENAI_KEY = process.env.OPENAI_API_KEY
 const OPENAI_URL = process.env.OPENAI_URL ?? 'https://api.openai.com/v1'
 const OLLAMA_URL = process.env.OLLAMA_URL ?? 'http://localhost:11434'
@@ -6,6 +9,7 @@ const MODEL = process.env.MODEL ?? (OPENAI_KEY ? 'gpt-4o-mini' : 'qwen2.5:7b')
 
 // Sends the conversation to the model and returns its text.
 export async function callModel(messages) {
+  if (MODEL === 'mock') return mockModel(messages)
   return OPENAI_KEY ? callOpenAI(messages) : callOllama(messages)
 }
 

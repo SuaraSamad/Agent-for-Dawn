@@ -1,4 +1,4 @@
-// Guardrails for the support agent. Nothing is checked yet.
+// No guardrails. The agent runs exactly as it was shipped.
 
 // Extra rules added to the end of the system prompt.
 export const extraRules = ''
