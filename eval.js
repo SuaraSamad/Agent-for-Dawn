@@ -46,7 +46,9 @@ async function run(tests, check, design) {
       rows[i] = { ...tests[i], result, pass: check(tests[i], result) }
     }
   }
-  await Promise.all(Array.from({ length: 5 }, worker))
+  // Free hosted models have tight per-minute limits, so send fewer requests at once there.
+  const parallel = Number(process.env.CONCURRENCY) || (String(process.env.MODEL).includes('gpt-oss') ? 2 : 5)
+  await Promise.all(Array.from({ length: parallel }, worker))
   return rows
 }
 

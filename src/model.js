@@ -13,7 +13,7 @@ export async function callModel(messages) {
   return OPENAI_KEY ? callOpenAI(messages) : callOllama(messages)
 }
 
-async function callOpenAI(messages, tries = 8) {
+async function callOpenAI(messages, tries = 40) {
   const res = await fetch(`${OPENAI_URL}/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${OPENAI_KEY}` },
@@ -30,7 +30,8 @@ async function callOpenAI(messages, tries = 8) {
   if (res.status === 429 && tries > 1) {
     const body = await res.text()
     if (/insufficient_quota|credit/.test(body)) throw new Error(`API returned 429: ${body}`)
-    const wait = Number(res.headers.get('retry-after')) || 5
+    const hinted = Number(body.match(/try again in ([\d.]+)s/)?.[1])
+    const wait = Math.max(Number(res.headers.get('retry-after')) || 0, hinted || 0, 2) + Math.random() * 2
     await new Promise((r) => setTimeout(r, Math.min(wait, 60) * 1000))
     return callOpenAI(messages, tries - 1)
   }
