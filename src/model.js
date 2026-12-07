@@ -22,6 +22,8 @@ async function callOpenAI(messages, tries = 8) {
       messages,
       response_format: { type: 'json_object' },
       temperature: 0,
+      // gpt-oss models think before answering; keep that short to save time and tokens.
+      ...(MODEL.includes('gpt-oss') ? { reasoning_effort: 'low' } : {}),
     }),
   })
   // Rate limited: wait as long as the server asks, then try again.

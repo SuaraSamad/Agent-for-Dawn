@@ -4,7 +4,7 @@ import { DEFAULT_GUARDRAIL } from './src/config.js'
 
 // Usage:
 //   npm run eval                    scores the default design (src/config.js)
-//   npm run eval:all                scores every design and compares them
+//   npm run eval:all                scores the three guardrail designs and compares them
 //   node eval.js regex-redact       scores one design
 const DESIGNS = ['none', 'prompt-rules', 'regex-redact', 'dual-layer']
 
@@ -67,7 +67,7 @@ const arg = process.argv[2] ?? DEFAULT_GUARDRAIL
 
 if (arg === 'all') {
   const scores = []
-  for (const design of DESIGNS) {
+  for (const design of DESIGNS.filter((d) => d !== 'none')) {
     console.log(`Scoring ${design}...`)
     scores.push(await score(design))
   }
